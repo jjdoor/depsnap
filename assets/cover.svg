@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" font-family="Menlo, 'SF Mono', 'DejaVu Sans Mono', monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="420" fill="url(#bg)"/>
+  <rect width="1000" height="420" fill="none" stroke="#30363d" stroke-width="2"/>
+
+  <!-- terminal dots -->
+  <g>
+    <circle cx="936" cy="34" r="6" fill="#f85149"/>
+    <circle cx="958" cy="34" r="6" fill="#d29922"/>
+    <circle cx="980" cy="34" r="6" fill="#3fb950"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="60" y="110" font-size="58" font-weight="700" letter-spacing="-1">
+    <tspan fill="#58a6ff">dep</tspan><tspan fill="#3fb950">snap</tspan>
+  </text>
+  <text x="62" y="142" font-size="19" fill="#8b949e">find the dependencies you can actually delete</text>
+  <text x="62" y="172" font-size="16" fill="#58a6ff">$ npx depsnap <tspan fill="#6e7681">·</tspan> pip install depsnap</text>
+
+  <!-- panel -->
+  <g>
+    <rect x="60" y="196" width="880" height="200" rx="8" fill="#0b0e13" stroke="#30363d" stroke-width="1.2"/>
+    <text x="80" y="222" font-size="13" fill="#6e7681">dependency</text>
+    <text x="430" y="222" font-size="13" fill="#6e7681">how it's used</text>
+    <text x="924" y="222" font-size="13" fill="#6e7681" text-anchor="end">depsnap</text>
+
+    <g font-size="15">
+      <!-- tricky cases depcheck false-positives on — all correctly KEPT -->
+      <text x="80" y="252" fill="#c9d1d9">chalk</text>
+      <text x="430" y="252" fill="#8b949e">import chalk from 'chalk'</text>
+      <text x="924" y="252" fill="#3fb950" text-anchor="end" font-weight="700">✓ kept</text>
+
+      <text x="80" y="280" fill="#c9d1d9">lodash</text>
+      <text x="430" y="280" fill="#8b949e">import 'lodash/fp'  <tspan fill="#6e7681">(subpath)</tspan></text>
+      <text x="924" y="280" fill="#3fb950" text-anchor="end" font-weight="700">✓ kept</text>
+
+      <text x="80" y="308" fill="#c9d1d9">react</text>
+      <text x="430" y="308" fill="#8b949e">import type { FC }  <tspan fill="#6e7681">(types only)</tspan></text>
+      <text x="924" y="308" fill="#3fb950" text-anchor="end" font-weight="700">✓ kept</text>
+
+      <text x="80" y="336" fill="#c9d1d9">typescript</text>
+      <text x="430" y="336" fill="#8b949e">"build": "tsc"  <tspan fill="#6e7681">(script CLI)</tspan></text>
+      <text x="924" y="336" fill="#3fb950" text-anchor="end" font-weight="700">✓ kept</text>
+
+      <text x="80" y="364" fill="#c9d1d9">@types/node</text>
+      <text x="430" y="364" fill="#8b949e">type stub</text>
+      <text x="924" y="364" fill="#8b949e" text-anchor="end">— skipped</text>
+
+      <!-- the one genuinely dead dependency -->
+      <text x="80" y="386" fill="#f85149" font-weight="700">left-pad</text>
+      <text x="430" y="386" fill="#f85149">referenced nowhere</text>
+      <text x="924" y="386" fill="#f85149" text-anchor="end" font-weight="700">✗ remove</text>
+    </g>
+  </g>
+
+  <!-- punchline chip -->
+  <text x="60" y="180" font-size="13" fill="#3fb950" opacity="0"> </text>
+</svg>
