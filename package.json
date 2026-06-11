@@ -1,0 +1,42 @@
+{
+  "name": "depsnap",
+  "version": "0.1.0",
+  "description": "Find unused dependencies — conservative, zero-config, zero dependencies. Flags only packages referenced nowhere, so every result is safe to remove.",
+  "bin": {
+    "depsnap": "bin/cli.js"
+  },
+  "main": "src/core.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "dependencies",
+    "unused",
+    "unused-dependencies",
+    "depcheck",
+    "package.json",
+    "cleanup",
+    "dead-code",
+    "cli",
+    "ci",
+    "lint"
+  ],
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jjdoor/depsnap.git"
+  },
+  "homepage": "https://github.com/jjdoor/depsnap#readme",
+  "bugs": {
+    "url": "https://github.com/jjdoor/depsnap/issues"
+  }
+}
